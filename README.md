@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Directory Opportunity Finder
+
+An AI-powered tool that analyzes market categories to discover profitable directory business opportunities.
+
+## Features
+
+- **AI-Powered Analysis**: Uses GPT-4o to generate and analyze business opportunities
+- **Market Research**: Analyzes search volume, domain availability, SEO competition, and trends
+- **Opportunity Scoring**: Weighted algorithm ranks opportunities by potential
+- **Beautiful Reports**: Professional HTML reports with detailed insights
+- **API-First Design**: Use as standalone tool or embed via API
+
+## How It Works
+
+1. **Generate Sub-Niches**: AI analyzes your category and creates 20 specific sub-niches
+2. **Market Research**: Analyzes search volume, domain availability, SEO competition, and trends
+3. **Score Opportunities**: Ranks using weighted algorithm (search volume, competition, domains, trends)
+4. **Detailed Analysis**: Generates AI-powered insights for each opportunity with launch strategies
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+
+- OpenAI API key
+
+### Installation
+
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Set up environment variables:
+   ```bash
+   cp .env.example .env.local
+   ```
+
+4. Add your OpenAI API key to `.env.local`:
+   ```
+   OPENAI_API_KEY=your-key-here
+   ```
+
+5. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+6. Open [http://localhost:3000](http://localhost:3000)
+
+## Usage
+
+### Standalone Web App
+
+Visit the homepage and enter a category to analyze (e.g., "home and lifestyle", "sustainable fashion").
+
+### API Endpoint
+
+#### POST Request
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+curl -X POST http://localhost:3000/api/analyze \
+  -H "Content-Type: application/json" \
+  -d '{
+    "category": "home and lifestyle",
+    "targetCount": 20,
+    "topN": 10
+  }'
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+#### GET Request
+```bash
+curl "http://localhost:3000/api/analyze?category=home+and+lifestyle"
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+directory-opportunity-finder/
+├── app/
+│   ├── api/
+│   │   └── analyze/
+│   │       └── route.ts          # API endpoint
+│   └── page.tsx                  # Main UI
+├── lib/
+│   └── analyzer/
+│       ├── index.ts              # Main orchestrator
+│       ├── types.ts              # TypeScript types
+│       ├── generateNiches.ts     # Step 1: Generate sub-niches
+│       ├── researchMarket.ts     # Step 2: Market research
+│       ├── scoreOpportunities.ts # Step 3: Scoring & analysis
+│       └── formatHTML.ts         # Step 4: HTML formatting
+└── README.md
+```
 
-## Learn More
+## Scoring Algorithm
 
-To learn more about Next.js, take a look at the following resources:
+Opportunities are scored on a 0-10 scale with the following weights:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Search Volume** (30%): Higher search volume = more potential traffic
+- **Competition** (30%): Lower competition = easier to rank
+- **Domain Quality** (20%): Availability of good domains
+- **Trends** (10%): Market growth trajectory
+- **Monetization** (10%): Revenue potential based on niche type
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Technologies
 
-## Deploy on Vercel
+- **Next.js 15** - React framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **OpenAI GPT-4o** - AI analysis
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
